@@ -1,6 +1,7 @@
 import UIKit
 import XCTest
 import UserNotifications
+import WebKit
 @testable import FlareLane
 
 class Tests: XCTestCase {
@@ -1539,5 +1540,31 @@ extension Tests {
             // write it back at any moment, while nothing but init writes the region.
             XCTAssertNil(Globals.regionInUserDefaults)
         }
+    }
+}
+
+// MARK: - In-app message web view size
+
+class InAppMessageViewTests: XCTestCase {
+
+    /// The message web view must start at the screen size (the size of the window it is shown in),
+    /// not zero. A web view rendered at zero size off-window and resized when shown can keep
+    /// percentage transforms such as translateX(-50%) resolved against the zero width on iOS 26.4+.
+    func testWebViewStartsAtScreenSizeBeforeBeingShown() {
+        let viewController = InAppMessageViewController(
+            message: FlareLaneInAppMessage(id: "00000000-0000-4000-8000-000000000001", htmlString: "<html></html>")
+        )
+        let webView = findWebView(in: viewController.view)
+        XCTAssertNotNil(webView)
+        XCTAssertNil(webView?.window)
+        XCTAssertEqual(webView?.frame.size, UIScreen.main.bounds.size)
+    }
+
+    private func findWebView(in view: UIView) -> WKWebView? {
+        if let webView = view as? WKWebView { return webView }
+        for subview in view.subviews {
+            if let webView = findWebView(in: subview) { return webView }
+        }
+        return nil
     }
 }
