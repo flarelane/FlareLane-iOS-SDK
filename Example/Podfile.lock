@@ -1,5 +1,5 @@
 PODS:
-  - FlareLane (1.12.0)
+  - FlareLane (1.12.1)
 
 DEPENDENCIES:
   - FlareLane (from `../`)
@@ -9,7 +9,7 @@ EXTERNAL SOURCES:
     :path: "../"
 
 SPEC CHECKSUMS:
-  FlareLane: f3dda066132f8186c1c271636b4c35b9d0c25b88
+  FlareLane: abf3dbbbae3e6fec905cf8797ae953e6ccc314f2
 
 PODFILE CHECKSUM: e0fb2da0f4afb489e74db5811cd501927a51341e
 

@@ -43,7 +43,10 @@ class InAppMessageView: UIView {
       name: InAppMessageJavascriptInterface.name
     )
     
-    let webView = WKWebView(frame: .zero, configuration: webViewConfiguration)
+    // Start at the screen size, the size of the window the message is shown in. A web view that
+    // renders at zero size off-window and is resized when attached can keep percentage transforms
+    // such as translateX(-50%) resolved against the zero width on iOS 26.4+, shifting the message.
+    let webView = WKWebView(frame: UIScreen.main.bounds, configuration: webViewConfiguration)
     webView.navigationDelegate = self
     webView.backgroundColor = .clear
     webView.scrollView.showsVerticalScrollIndicator = false
