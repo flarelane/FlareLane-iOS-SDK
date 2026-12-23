@@ -11,6 +11,7 @@ public enum SdkType: String {
   case native
   case reactnative
   case flutter
+  case unity
 }
 
 final class Globals {
